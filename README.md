@@ -43,6 +43,31 @@ An employee-facing operations app for a fictional U.S. auto parts distributor (1
 
 ---
 
+### Prelegal — AI-Guided Legal Document Drafting
+**Two AI assistants with server-side guards, graded on what they actually save, measured by a 45-question evaluation**
+
+A legal document app for a fictional Atlanta law firm. Pick one of 11 standard agreements built on Common Paper's open terms, answer one plain-language question at a time, and download a professionally typeset contract — with an AI support assistant, the firm's help desk and attorneys a click away:
+
+- **Field-Validated Tool Calls:** The interviewer can only set the agreement type, set that agreement's known fields, and mark it complete; every value is validated on the server against the agreement's field list
+- **Graded on Saved State:** The evaluation checks what the interviewer actually wrote to the document, not just how the reply sounds — two answers in one message, defaults, corrections, dates, and never inventing a value
+- **Guards on the Support Assistant:** A help desk handoff only counts if the reply actually gives the help desk's number; the View plans button only appears if the reply actually states a price; recommended agreements get a one-click Start button, matched from the reply itself
+- **Document Assembly:** Common Paper's Standard Terms parsed into numbered clauses (1. / 1.1 / (a)) and typeset to PDF and Word with letterhead, Key Terms table, signature page and embedded fonts
+- **Demo Safeguards:** Every download watermarked SAMPLE and marked not for use; demo notice and first-visit acknowledgment; paywall designed and tested but switched off, with prices always taken from the server
+- **Evaluation:** 45 questions × 3 runs on facts, saved state, handoffs, pricing and refusals — pass rate raised from **84% to 99%**, help desk handoffs **47 → 63 of 63** correct, consistency **36 → 44 of 45** questions passing every run, about **$0.07 for the full 135-run evaluation**
+- **Found by the eval:** The interviewer passed every run from the start; every failure was the support assistant flagging ordinary answers for handoff, naming the wrong attorney, or writing a poem on request. Clearer rules plus server-side checks fixed all three
+- **Testing:** 171 automated tests (no API key needed), a free check that every expected answer exists in the app's own data, and two simulated user-test rounds with six participants that found and fixed 24 problems — automated accessibility violations (axe-core, WCAG 2.1 AA) **7 kinds → 0**
+- **Cost Protection:** Dual-layer limits (2 new documents per visitor per hour, 6 per network address, 40 answers per document, 20 support questions per visitor per hour, at code level + monthly provider cap)
+- **Deployment:** Railway with health checks and security headers; no sign-in — each browser gets a private guest workspace; the firm, attorneys and prices are fictional
+
+**Pattern:** Plain-language interview → Field-validated tool calls → Document model → Typeset PDF/Word → Guarded support assistant → Measured by evaluation and user walkthroughs
+
+**GitHub:** [prelegal_document_app](https://github.com/Paul-Orlando/prelegal_document_app)  
+**Live:** [prelegaldocumentapp-production.up.railway.app](https://prelegaldocumentapp-production.up.railway.app/)
+
+**Stack:** Node.js · Express · SQLite · JavaScript · OpenRouter · GPT-4o-mini · pdfkit · docx · axe-core · Railway
+
+---
+
 ### Web Research Hub — Cited Research Reports with Verified Sources
 **Three-agent research pipeline with a custom MCP tool server and verified, ID-based citations, measured across three 45-run evaluations**
 
@@ -112,8 +137,8 @@ A fully functional travel booking agent demonstrating serverless multi-tool agen
 | Agent | Pattern | Stack | Demo |
 |---|---|---|---|
 | [Gatewell Parts Desk](https://github.com/Paul-Orlando/gatewell-parts-desk) | Role-Aware Tool Agent + Grounding Check + Evaluated | FastAPI · Python · SQLite · OpenRouter · Gemini 3.1 Flash-Lite · Railway | [🔗 Live](https://web-production-25c5.up.railway.app) |
+| [Prelegal](https://github.com/Paul-Orlando/prelegal_document_app) | AI Interview + Document Assembly + Guarded Assistant + Evaluated | Node.js · Express · SQLite · OpenRouter · GPT-4o-mini · pdfkit · Railway | [🔗 Live](https://prelegaldocumentapp-production.up.railway.app/) |
 | [FinAlly Trading App](https://github.com/Paul-Orlando/multi_agent_trading_app) | Multi-Agent + Real-Time Streaming + E2E Tested | FastAPI · Next.js · SQLite · Playwright · OpenRouter (Cerebras) · Railway | [🔗 Live](https://multiagenttradingapp-production.up.railway.app) |
-| [Prelegal](https://github.com/Paul-Orlando/prelegal_document_app) | AI Interview + Document Assembly | Node.js · Express · SQLite · OpenRouter · Common Paper Templates | [🔗 Live](https://prelegaldocumentapp-production.up.railway.app/) |
 | [Serverless Agentic AI Travel Agent](https://github.com/Paul-Orlando/serverless-agentic-ai-travel-agent) | Multi-Tool Orchestration + Memory + RAG | Strands SDK · Bedrock · Lambda · API Gateway · Cognito · S3 | [🔗 Repo](https://github.com/Paul-Orlando/serverless-agentic-ai-travel-agent) |
 | [Food Chatbot App](https://github.com/Paul-Orlando/food-chatbot-app) | Agentic RAG + Cart | Next.js · FastAPI · ChromaDB · OpenAI | [🔗 Live](https://food-chatbot-app.vercel.app) |
 | [AI Agent Team Supervisor App](https://github.com/Paul-Orlando/ai-agent-team-supervisor-app) | Supervisor Pattern | OpenAI Agents SDK · Next.js · FastAPI · ChromaDB | [🔗 Live](https://ai-agent-team-supervisor-app.vercel.app) |
@@ -151,11 +176,11 @@ I use generative AI tools with prompt engineering techniques to produce brand im
 
 ## Core Skills
 
-**Agent Design** — tool routing, prompt engineering, multi-agent orchestration, supervisor patterns, retrieval-augmented generation, hallucination detection, moderation, memory, full-stack AI applications, MCP server development, serverless agent deployment, real-time streaming systems, role-based tool access, grounding checks, citation verification, LLM evaluation sets, LLM-as-judge scoring
+**Agent Design** — tool routing, prompt engineering, multi-agent orchestration, supervisor patterns, retrieval-augmented generation, hallucination detection, moderation, memory, full-stack AI applications, MCP server development, serverless agent deployment, real-time streaming systems, role-based tool access, grounding checks, citation verification, LLM evaluation sets, LLM-as-judge scoring, state-based evaluation grading, document generation, accessibility testing (axe-core, WCAG 2.1 AA), simulated user testing
 
 **Cloud & Infrastructure** — AWS Lambda, API Gateway, Bedrock, Cognito, S3, Knowledge Bases, CloudWatch, serverless architecture patterns, Railway, Vercel, Docker multi-stage builds, GitHub Actions CI
 
-**Stack** — Flowise · LangChain · OpenAI API · Python · FastAPI · Next.js · n8n · TypeScript · OpenRouter · Exa · Postgres · FAISS · Neon · Supabase · Claude Code · Pinecone · FastMCP · MCP Protocol · Railway · Vercel · Strands SDK · Cerebras · Gemini · Chart.js
+**Stack** — Flowise · LangChain · OpenAI API · Python · FastAPI · Next.js · n8n · TypeScript · OpenRouter · Exa · Postgres · FAISS · Neon · Supabase · Claude Code · Pinecone · FastMCP · MCP Protocol · Railway · Vercel · Strands SDK · Cerebras · Gemini · Chart.js · Node.js · Express · pdfkit · axe-core
 
 **Disciplines** — 3D Visualization · Generative AI · Data Analytics · AI Product Visualization · Serverless Architecture · Real-Time Systems
 
@@ -171,6 +196,7 @@ Every agent in this portfolio is built with the same standard:
 - Failure modes addressed — iteration caps, moderation, fallbacks
 - Production considerations documented — memory, security, deployment, cost controls
 - Measured, not assumed — evaluation sets with expected answers drawn from real data, rerun after every fix
+- Tested for people, not just code — user walkthroughs on phones, tablets, keyboards and screen readers, with automated accessibility audits
 
 ---
 
@@ -192,6 +218,9 @@ Custom MCP servers implement API key authentication (`X-API-Key` header, 401 on 
 
 **AWS Lambda Security & Scalability**
 The serverless agentic AI system implements Cognito OAuth2 authentication, per-user session isolation, S3-backed state management, and automatic horizontal scaling. Infrastructure costs are controlled through serverless pay-per-use pricing (~$0.02/request), with no idle server overhead.
+
+**Document Safety & Demo Controls**
+Prelegal treats its output as something that could be misused. In demo mode every page of every PDF and Word download carries a SAMPLE watermark and a not-for-use notice, and the site requires a first-visit acknowledgment. A paywall is built and tested but switched off by default: when enabled, downloads need a purchased agreement or an active plan, prices are always taken from the server rather than the request, and the simulated payment provider used in testing refuses to run in production. Every safeguard defaults to on, so a missing setting can never switch one off.
 
 **Cost Protection**
 Each app has its own LLM API key (OpenAI, OpenRouter), each capped at a hard spend limit, so one app or one evaluation run can't drain another's budget. Exa AI auto-recharge is capped per calendar month. Rate limiting at the infrastructure layer provides the first line of defense; spend caps at the provider level provide a hard ceiling if rate limiting is ever bypassed.
