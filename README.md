@@ -19,6 +19,32 @@ I build every agent as if it were going to production — properly configured, d
 
 ## Featured AI Systems
 
+### Copperline — AI Trading-Practice App with a Confirm-First Assistant
+**Two AI agents inside a tested harness, built from an empty repo and measured by a 63-question evaluation**
+
+A trading-practice demo for a fictional brokerage: a virtual $10,000 portfolio per visitor, simulated prices, and Copper, an AI assistant that proposes trades as order cards the visitor approves. Built end to end as Forward Deployed Engineer work: **review → plan → measure → build with guardrails → test → deploy → operate → improve → explain**.
+
+- **Confirm-First Order Cards:** Every trade, order, alert or watchlist change Copper proposes becomes a card with a server-side Risk check; nothing changes until the visitor presses Approve. Auto-execute is off by default and capped ($2,500 per order, 3 per message)
+- **Harness Around One AI Call:** gpt-oss-120b on Cerebras only, fallbacks off, one system message with the visitor's live data, strict JSON replies, a 1,500-token cap and a 30 s timeout; if the provider refuses, a scripted assistant answers and says nothing was traded
+- **Grounding Check:** Every price, P&L and percentage in a reply is compared with the data the model was given; a mismatch gets one retry, then the figure is withheld. All numbers come from one server-side metrics module, never the model's own arithmetic
+- **Two Agents:** Copper for trading; Copperline Support, read-only, opens cases and hands off to a (fictional) team, with server checks that a handoff gives the real support line and names the right person
+- **Domain Logic:** Market, limit, stop and stop-limit orders; price alerts; simulated market events; analytics against a simulated benchmark with "You vs the AI"; "Why did Copper do that?" audit details on every reply
+- **Evaluation:** 63 questions × 3 runs, graded on state (cards proposed, fills, watchlist, cases) as well as wording — **89.2% → 98.9%** across six versions, **0 unsupported figures**, about **$0.30 per full run** with replies in about **0.44 s**
+- **Model Comparison:** The same 63 questions on three models — gpt-5.4-mini scored 100% but replied 5× slower; gpt-oss-20b was 7× cheaper but missed the refusal and grounding targets; gpt-oss-120b kept as the default on evidence
+- **Built from Lessons:** Rebuilt from scratch after measuring an earlier trading demo at 67% on its live route, where a provider fallback silently dropped the portfolio from the prompt
+- **Testing:** About 450 unit and API tests and 54 browser tests (Playwright) on every push, **axe-core 0 violations** on every screen in both themes, and a simulated user test with three personas that found and fixed 7 problems
+- **Cost Protection:** 10 AI messages per visitor per hour, 30 per network address, a **$0.50 daily AI budget** that switches both agents to scripted answers when reached, + $5 monthly provider cap
+- **Deployment:** Railway from a Dockerfile, deployed only from GitHub after CI passes; demo only, with simulated prices and a fictional company
+
+**Pattern:** Live data in one system message → Structured proposals → Server-side Risk → Human approval → Grounding check → Audit log → Measured by evaluation and model comparison
+
+**GitHub:** [copperline](https://github.com/Paul-Orlando/copperline)  
+**Live:** [copperline-staging.up.railway.app](https://copperline-staging.up.railway.app)
+
+**Stack:** FastAPI · Python · SQLite · JavaScript · Lightweight Charts · OpenRouter · gpt-oss-120b (Cerebras) · OpenAI SDK · Playwright · axe-core · Railway
+
+---
+
 ### Gatewell Parts Desk — AI Operations Assistant for Auto Parts Distribution
 **Role-aware AI assistant with server-side guardrails, measured by a 50-question evaluation**
 
@@ -91,27 +117,6 @@ Ask a research question and get a categorized, cited report built from live web 
 
 ---
 
-### FinAlly — AI Trading Workstation
-**Multi-agent trading system with real-time streaming and production safety controls**
-
-An AI-powered trading platform demonstrating multi-agent orchestration, real-time data streaming, domain-specific logic, and layered cost protection:
-
-- **5-Agent Orchestration:** Portfolio (execution), Risk (validation), Analyzer (insights), Watchlist (management), Chat Orchestrator (LLM routing)
-- **Real-Time Streaming:** Server-sent events (SSE) for live price updates with flash animations
-- **Domain Logic:** Portfolio mathematics, P&L tracking, position constraints, audit logging
-- **Testing:** Playwright E2E suite (10 tests, 4 consecutive fresh runs, all passing)
-- **Cost Protection:** Dual-layer rate limiting (15 chat/hr, 20 trades/hr code-level + $5 monthly provider cap)
-- **Deployment:** Docker multi-stage build with a locked dependency set, Railway, automatic health checks
-
-**Pattern:** Deterministic agents (Risk, Portfolio, Analyzer) + LLM orchestrator → Real-time state management → Atomic transactions → E2E tested
-
-**GitHub:** [multi_agent_trading_app](https://github.com/Paul-Orlando/multi_agent_trading_app)  
-**Live:** [multiagenttradingapp-production.up.railway.app](https://multiagenttradingapp-production.up.railway.app)
-
-**Stack:** FastAPI · Next.js · SQLite · Playwright · OpenRouter (Cerebras) · LiteLLM · SSE · Docker · Railway
-
----
-
 ### Serverless Agentic AI Travel Agent
 **Serverless agentic AI on AWS, built to production standards**
 
@@ -136,9 +141,9 @@ A fully functional travel booking agent demonstrating serverless multi-tool agen
 
 | Agent | Pattern | Stack | Demo |
 |---|---|---|---|
+| [Copperline](https://github.com/Paul-Orlando/copperline) | Confirm-First Agent + Grounding Check + Support Agent + Evaluated | FastAPI · Python · SQLite · OpenRouter · gpt-oss-120b (Cerebras) · Playwright · Railway | [🔗 Live](https://copperline-staging.up.railway.app) |
 | [Gatewell Parts Desk](https://github.com/Paul-Orlando/gatewell-parts-desk) | Role-Aware Tool Agent + Grounding Check + Evaluated | FastAPI · Python · SQLite · OpenRouter · Gemini 3.1 Flash-Lite · Railway | [🔗 Live](https://web-production-25c5.up.railway.app) |
 | [Prelegal](https://github.com/Paul-Orlando/prelegal_document_app) | AI Interview + Document Assembly + Guarded Assistant + Evaluated | Node.js · Express · SQLite · OpenRouter · GPT-4o-mini · pdfkit · Railway | [🔗 Live](https://prelegaldocumentapp-production.up.railway.app/) |
-| [FinAlly Trading App](https://github.com/Paul-Orlando/multi_agent_trading_app) | Multi-Agent + Real-Time Streaming + E2E Tested | FastAPI · Next.js · SQLite · Playwright · OpenRouter (Cerebras) · Railway | [🔗 Live](https://multiagenttradingapp-production.up.railway.app) |
 | [Serverless Agentic AI Travel Agent](https://github.com/Paul-Orlando/serverless-agentic-ai-travel-agent) | Multi-Tool Orchestration + Memory + RAG | Strands SDK · Bedrock · Lambda · API Gateway · Cognito · S3 | [🔗 Repo](https://github.com/Paul-Orlando/serverless-agentic-ai-travel-agent) |
 | [Food Chatbot App](https://github.com/Paul-Orlando/food-chatbot-app) | Agentic RAG + Cart | Next.js · FastAPI · ChromaDB · OpenAI | [🔗 Live](https://food-chatbot-app.vercel.app) |
 | [AI Agent Team Supervisor App](https://github.com/Paul-Orlando/ai-agent-team-supervisor-app) | Supervisor Pattern | OpenAI Agents SDK · Next.js · FastAPI · ChromaDB | [🔗 Live](https://ai-agent-team-supervisor-app.vercel.app) |
@@ -176,11 +181,11 @@ I use generative AI tools with prompt engineering techniques to produce brand im
 
 ## Core Skills
 
-**Agent Design** — tool routing, prompt engineering, multi-agent orchestration, supervisor patterns, retrieval-augmented generation, hallucination detection, moderation, memory, full-stack AI applications, MCP server development, serverless agent deployment, real-time streaming systems, role-based tool access, grounding checks, citation verification, LLM evaluation sets, LLM-as-judge scoring, state-based evaluation grading, document generation, accessibility testing (axe-core, WCAG 2.1 AA), simulated user testing
+**Agent Design** — tool routing, prompt engineering, multi-agent orchestration, supervisor patterns, retrieval-augmented generation, hallucination detection, moderation, memory, full-stack AI applications, MCP server development, serverless agent deployment, real-time streaming systems, role-based tool access, grounding checks, citation verification, LLM evaluation sets, LLM-as-judge scoring, state-based evaluation grading, document generation, accessibility testing (axe-core, WCAG 2.1 AA), simulated user testing, human-approval action cards, model comparison evaluations
 
 **Cloud & Infrastructure** — AWS Lambda, API Gateway, Bedrock, Cognito, S3, Knowledge Bases, CloudWatch, serverless architecture patterns, Railway, Vercel, Docker multi-stage builds, GitHub Actions CI
 
-**Stack** — Flowise · LangChain · OpenAI API · Python · FastAPI · Next.js · n8n · TypeScript · OpenRouter · Exa · Postgres · FAISS · Neon · Supabase · Claude Code · Pinecone · FastMCP · MCP Protocol · Railway · Vercel · Strands SDK · Cerebras · Gemini · Chart.js · Node.js · Express · pdfkit · axe-core
+**Stack** — Flowise · LangChain · OpenAI API · Python · FastAPI · Next.js · n8n · TypeScript · OpenRouter · Exa · Postgres · FAISS · Neon · Supabase · Claude Code · Pinecone · FastMCP · MCP Protocol · Railway · Vercel · Strands SDK · Cerebras · Gemini · Chart.js · Node.js · Express · pdfkit · axe-core · Playwright
 
 **Disciplines** — 3D Visualization · Generative AI · Data Analytics · AI Product Visualization · Serverless Architecture · Real-Time Systems
 
@@ -196,6 +201,7 @@ Every agent in this portfolio is built with the same standard:
 - Failure modes addressed — iteration caps, moderation, fallbacks
 - Production considerations documented — memory, security, deployment, cost controls
 - Measured, not assumed — evaluation sets with expected answers drawn from real data, rerun after every fix
+- Built as Forward Deployed Engineer work — review → plan → measure → build with guardrails → test → deploy → operate → improve → explain
 - Tested for people, not just code — user walkthroughs on phones, tablets, keyboards and screen readers, with automated accessibility audits
 
 ---
@@ -204,8 +210,8 @@ Every agent in this portfolio is built with the same standard:
 
 Every live application in this portfolio is built with production-style security and cost controls, even as a demo.
 
-**Real-Time System Resilience**
-FinAlly demonstrates real-time state management with SSE streaming, connection status indicators, automatic reconnection, and atomic database transactions. The system handles concurrent requests with in-memory rate limiting and maintains audit logs for compliance.
+**Human Approval & Real-Time Data**
+Copperline streams simulated prices over server-sent events and never lets its AI act on its own: every proposed trade, order or alert becomes a card that a person approves, with a server-side Risk check before any fill. Each visitor gets a private portfolio with no sign-in, every AI call and check is written to an audit log the visitor can open, and a daily AI budget switches the agents to scripted answers before costs can run away.
 
 **Data Access & Answer Grounding**
 Gatewell Parts Desk enforces role permissions on the server, not in the prompt: every tool result passes through redaction and data-scope filters before the model sees it, so a warehouse role cannot receive costs even if asked directly. A server-side grounding check withholds any figure the model states without a tool lookup, and every question and tool call is written to an audit log.
