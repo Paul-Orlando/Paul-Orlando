@@ -1,9 +1,14 @@
 # Paul Orlando
-**Creative Technologist & AI Agent Developer**
 
-I design and build AI agent systems to production standards — from single-agent RAG pipelines to multi-agent orchestration frameworks. My work spans agentic workflow design, retrieval-augmented generation, prompt engineering, full-stack AI applications, AI system architecture, real-time streaming systems, and serverless deployment patterns. I also apply generative AI tools and prompt engineering techniques to produce commercial brand imagery for major retail clients.
+**Creative Technologist | Applied AI Developer | Agentic Systems & Generative AI**
 
-Based in US & EU/Ireland.
+I design, build, test, and deploy AI-powered applications and agentic workflows, combining hands-on implementation with AI-assisted development. My work includes multi-agent systems, retrieval-augmented generation (RAG), custom MCP servers, full-stack AI applications, workflow automation, and serverless applications on AWS.
+
+I focus on practical AI implementation: connecting models to tools and data, designing structured workflows, establishing safeguards, evaluating system performance, and deploying functional applications. My projects incorporate role-based access, answer grounding, human approval, cost controls, automated testing, and measurable evaluation frameworks.
+
+My background also includes professional experience in 3D production, quality assurance, digital illustration, and generative AI creative production. At Wayfair, I worked in both 3D quality assurance and commercial AI image production, combining visual evaluation, prompt engineering, and brand-focused product visualization.
+
+Based in the US and Ireland. EU citizen.
 
 🌐 [paulforlando.com](https://www.paulforlando.com)  |  💼 [LinkedIn](https://www.linkedin.com/in/paul-orlando-7841b5154/)  |  📧 Available for freelance & consulting
 
@@ -11,9 +16,9 @@ Based in US & EU/Ireland.
 
 ## What I Build
 
-Single Agents → Multi-Agent Systems → Orchestration Pipelines → Real-Time Full-Stack AI Applications → Serverless Production Systems
+AI-Powered Applications → Single-Agent Systems → Multi-Agent Workflows → RAG & MCP Integrations → Full-Stack Applications → Serverless AI Deployments
 
-I build every agent as if it were going to production — properly configured, defensively prompted, designed to fail gracefully, protected with cost controls and rate limiting, and measured where it matters.
+I approach AI development with an emphasis on reliability, measurable performance, and practical safeguards. I configure agents with explicit instructions and controlled tool access, account for failure conditions, implement cost and rate limits, and evaluate behavior against defined criteria.
 
 ---
 
