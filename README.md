@@ -28,15 +28,15 @@ I work across the application lifecycle, from defining system behavior and conne
 
 ## Creative Technology & Generative AI Production
 
-My creative technology work combines professional visual production experience with generative AI image creation. At Wayfair, I collaborated with a team of artists producing commercial product imagery and lifestyle scenes for retail applications.
+My creative technology work combines professional visual production experience with generative AI image creation. At Wayfair, I collaborated with a team of artists producing commercial product imagery and lifestyle scenes for retail brands.
 
-Using Flow and other generative AI image tools, I developed concise, structured prompts to guide image generation toward specific product, composition, and visual objectives. Work ranged from early-stage visual concepts to more polished, high-fidelity product imagery.
+Using **Google Flow** and generative AI image tools, I produced high-fidelity product and lifestyle renders aligned with Wayfair brand, product, prop, and style boards. To maintain visual precision and consistency, I applied structured prompt engineering techniques—including **few-shot prompting, role/persona framing, prompt chaining, and XML tags/delimiters**—to direct model focus across product features, scene architecture, composition, lighting and time of day, textures, materials, and color.
 
-Production followed product and prop boards, brand guidelines, and established quality standards. The work required visual judgment, prompt iteration, consistency, and alignment with commercial creative requirements.
+To accelerate turnaround and standardize pipeline workflows, I also designed custom research-driven **prompt-generation agents in Gemini and ChatGPT** that produced editable foundational prompts for rapid production iteration.
 
-**Creative disciplines:** Generative AI image creation · AI-assisted art direction · Commercial product visualization · Lifestyle imagery · Prompt engineering · Visual quality evaluation
+**Creative disciplines:** Generative AI image creation · AI-assisted art direction · Commercial product visualization · Lifestyle imagery · Structured prompt engineering (Few-Shot, Chaining, Role Framing, XML Tagging) · Custom prompt-generation agents · Visual quality evaluation
 
-[View Creative Portfolio on ArtStation](https://paulorlando.artstation.com)
+[View Wayfair GenAI Product Visualization Samples](https://paulforlando.com/albums/15070123) | [View Full Creative Portfolio](https://paulforlando.com)
 
 ---
 
