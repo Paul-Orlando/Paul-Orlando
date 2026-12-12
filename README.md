@@ -14,7 +14,7 @@ Based in the US and Ireland. EU citizen.
 
 [paulforlando.com](https://www.paulforlando.com) | 💼&#x20;
 
-[LinkedIn](https://www.linkedin.com/in/paul-orlando-7841b5154/) | Available for freelance & consulting
+[LinkedIn](https://www.linkedin.com/in/paul-orlando-7841b5154/) | Available for full time, part time, freelance & consulting
 
 ---
 
