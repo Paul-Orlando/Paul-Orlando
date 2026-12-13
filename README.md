@@ -42,6 +42,44 @@ To accelerate turnaround and standardize pipeline workflows, I also designed cus
 
 ## Featured AI Systems
 
+### Brightbench Computer Care — AI Repair-Shop Operations App
+
+**Full operations app with a guarded customer assistant, confirm-first booking cards, and an audit log for every AI reply.**
+
+An operations application for a fictional computer repair shop in Columbus, Ohio. Customers, technicians, front-desk staff, and a manager each work in their own view of the same live data. Customers can book repairs through the Brightbench Assistant, approve quotes, follow their repair with bench photos, and message their technician. All business details, people, and prices are fictional; no real repairs, payments, or data handling take place.
+
+![Brightbench demo](https://raw.githubusercontent.com/Paul-Orlando/brightbench/main/docs/images/demo.gif)
+
+**System design and capabilities**
+
+Four-role operations: Customer, technician, front desk, and manager views with server-enforced permissions. Updates appear live across views: when a customer approves a quote, the technician's screen moves to In repair.
+
+Grounded assistant: Prices come only from the shop's price list, and ready dates are calculated within shop hours. A server-side harness checks every reply and retries or withholds anything it cannot support.
+
+Confirm-first actions: Anything that costs money or books time is presented as a card. Confirming creates exactly what the card shows, or nothing; drafts that are missing details are withheld until the customer provides them.
+
+Audit log: A "Why did the assistant do that?" view records each reply with the rules it passed, the source of every figure, the model call, and its cost.
+
+Domain logic includes quotes with repair-or-replace comparisons, a ready-date guarantee, mail-in shipping with simulated tracking, mobile visits, loaners, care plans, inventory, and manager reports.
+
+**Evaluation and testing**
+
+A 52-question evaluation, run three times, reached a 98.1% pass rate against a 95% target, with zero unsupported figures. A stub evaluation must catch every planted failure before changes ship, and two other models were compared against the selected model.
+
+More than 1,700 automated tests, including Playwright browser journeys for four user types and axe-core accessibility checks at desktop and phone widths.
+
+Cost controls include per-visitor, per-address, and site-wide AI limits, a daily AI budget, and a provider-level spending cap.
+
+**Deployment:** Railway with separate staging and production environments, Docker, and GitHub Actions CI that must pass before each deployment.
+
+[GitHub Repository](https://github.com/Paul-Orlando/brightbench) |&#x20;
+
+[Live Demo](https://brightbench-production.up.railway.app)
+
+**Stack:** Python · FastAPI · SQLite · JavaScript · OpenRouter · gpt-oss-120b · Cerebras · Playwright · axe-core · Docker · Railway · GitHub Actions
+
+---
+
 ### Copperline — AI Trading-Practice Application
 
 **Confirm-first trading assistant with server-side risk checks, grounding controls, and structured evaluation.**
@@ -240,15 +278,15 @@ These projects are portfolio applications and demonstrations, not claims of comm
 
 **Controlled tool access and permissions**
 
-Application permissions are enforced server-side rather than relying on prompt instructions alone. Gatewell applies role-based access, data-scope restrictions, and redaction before information reaches the model. MCP servers use API-key authentication and rate limiting.
+Application permissions are enforced server-side rather than relying on prompt instructions alone. Brightbench enforces four user roles on every request, and Gatewell applies role-based access, data-scope restrictions, and redaction before information reaches the model. MCP servers use API-key authentication and rate limiting.
 
 **Grounding and data integrity**
 
-Applications validate model responses against trusted application data. Copperline checks financial figures against server-side metrics, Gatewell verifies operational figures against tool results, and Web Research Hub maps citations to retrieved source IDs rather than allowing the model to generate links.
+Applications validate model responses against trusted application data. Brightbench accepts prices only from the shop's price list and dates only within shop hours, Copperline checks financial figures against server-side metrics, Gatewell verifies operational figures against tool results, and Web Research Hub maps citations to retrieved source IDs rather than allowing the model to generate links.
 
 **Human oversight and action controls**
 
-Copperline presents proposed actions for explicit user approval and applies server-side risk checks before changes are made. Other applications distinguish recommendations from actions and keep sensitive operations under application control.
+Copperline presents proposed actions for explicit user approval and applies server-side risk checks before changes are made. Brightbench confirm cards create exactly what the customer approved, and requests that need a person are routed to the front desk. Other applications distinguish recommendations from actions and keep sensitive operations under application control.
 
 **Evaluation and automated testing**
 
@@ -256,7 +294,7 @@ Projects use structured evaluation sets with expected answers, repeated test run
 
 **Security, privacy, and cost management**
 
-Implementations include authentication where appropriate, session isolation, request limits, provider spending caps, application-level budgets, and deployment safeguards. Prelegal adds document watermarks, demo notices, and restrictions on simulated payment functionality.
+Implementations include authentication where appropriate, session isolation, request limits, provider spending caps, application-level budgets, and deployment safeguards. Brightbench reads visitor addresses only from its hosting proxy, so rate limits cannot be bypassed with forged headers, and changes reach production only after passing CI and a staging deployment. Prelegal adds document watermarks, demo notices, and restrictions on simulated payment functionality.
 
 **AWS and serverless architecture**
 
@@ -270,7 +308,7 @@ The travel-agent project demonstrates Cognito OAuth2 authentication, S3-backed s
 
 **Application Development:** Python · FastAPI · TypeScript · JavaScript · Next.js · Node.js · Express · SQLite · PostgreSQL · API integration · Full-stack application development
 
-**Cloud & Deployment:** AWS Lambda · Amazon Bedrock · API Gateway · Cognito · S3 · Knowledge Bases · Docker · Railway · Vercel · GitHub Actions CI
+**Cloud & Deployment:** AWS Lambda · Amazon Bedrock · API Gateway · Cognito · S3 · Knowledge Bases · Docker · Railway · Vercel · GitHub Actions CI · Staging and production environments
 
 **Testing & Safeguards:** Automated testing · Playwright · pytest · Role-based access · Server-side validation · Rate limiting · Cost controls · Human approval workflows · Accessibility testing
 
